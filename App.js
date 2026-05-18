@@ -1,11 +1,20 @@
 import { useState } from 'react';
-import { StyleSheet, View, FlatList, Text } from 'react-native';
+import { StyleSheet, View, FlatList, Text, Button } from 'react-native';
 import ItemInput from './components/ItemInput';
 import ListItem from './components/ListItem';
 
 export default function App() {
 
+  const [modalIsVisible, setModalIsVisible] = useState(false);
   const [shoppingList, setShoppingList] = useState([]);
+
+  function startAddGoalHandler() {
+    setModalIsVisible(true);
+  }
+
+  function endAddGoalHandler() {
+    setModalIsVisible(false);
+  }
 
   function addItemHandler(enteredItemText) {
     if (!enteredItemText || enteredItemText.trim() === '') return;
@@ -14,9 +23,9 @@ export default function App() {
       ...currentList,
       { text: enteredItemText.trim(), id: Math.random().toString() },
     ]);
+    endAddGoalHandler();
   }
 
-  
   function deleteItemHandler(id) {
     setShoppingList((currentList) => {
       return currentList.filter((item) => item.id !== id);
@@ -30,9 +39,19 @@ export default function App() {
         <Text style={styles.headerTitle}>🛒 Minha Lista de Compras</Text>
       </View>
 
-      
-      <ItemInput onAddItem={addItemHandler} />
+      <View style={styles.addButtonWrapper}>
+        <Button
+          title="Adicionar Novo Objetivo"
+          color="#2d6a4f"
+          onPress={startAddGoalHandler}
+        />
+      </View>
 
+      <ItemInput
+        visible={modalIsVisible}
+        onAddItem={addItemHandler}
+        onCancel={endAddGoalHandler}
+      />
 
       {shoppingList.length > 0 && (
         <Text style={styles.counter}>
@@ -80,6 +99,11 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     color: '#2d6a4f',
+  },
+  addButtonWrapper: {
+    marginBottom: 16,
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   counter: {
     fontSize: 13,

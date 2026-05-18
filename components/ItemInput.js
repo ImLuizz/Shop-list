@@ -1,69 +1,89 @@
 import { useState } from 'react';
-import { StyleSheet, View, TextInput, Button } from 'react-native';
+import { StyleSheet, View, TextInput, Button, Modal, Text } from 'react-native';
 
 export default function ItemInput(props) {
 
   const [enteredText, setEnteredText] = useState('');
+
   function inputHandler(text) {
     setEnteredText(text);
   }
 
-  
   function addItemHandler() {
     props.onAddItem(enteredText);
-    setEnteredText(''); // Limpa o campo após adição (Two-Way Binding fecha o ciclo)
+    setEnteredText('');
   }
 
   return (
-    <View style={styles.inputContainer}>
+    <Modal visible={props.visible} animationType="slide">
+      <View style={styles.inputContainer}>
 
-      <TextInput
-        style={styles.textInput}
-        placeholder="Ex: Arroz, Feijão, Leite..."
-        placeholderTextColor="#aaa"
-        onChangeText={inputHandler}
-        value={enteredText}
-        returnKeyType="done"
-        onSubmitEditing={addItemHandler}
-      />
-      <View style={styles.buttonWrapper}>
-        <Button
-          title="Adicionar"
-          onPress={addItemHandler}
-          color="#2d6a4f"
+        <Text style={styles.modalTitle}>🛒 Novo Item</Text>
+
+        <TextInput
+          style={styles.textInput}
+          placeholder="Ex: Arroz, Feijão, Leite..."
+          placeholderTextColor="#aaa"
+          onChangeText={inputHandler}
+          value={enteredText}
+          returnKeyType="done"
+          onSubmitEditing={addItemHandler}
         />
+
+        <View style={styles.buttonContainer}>
+          <View style={styles.button}>
+            <Button
+              title="Cancelar"
+              onPress={props.onCancel}
+              color="#f31282"
+            />
+          </View>
+          <View style={styles.button}>
+            <Button
+              title="Adicionar"
+              onPress={addItemHandler}
+              color="#2d6a4f"
+            />
+          </View>
+        </View>
+
       </View>
-    </View>
+    </Modal>
   );
 }
 
 const styles = StyleSheet.create({
   inputContainer: {
-    flexDirection: 'row',
+    flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 16,
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    padding: 10,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    elevation: 2,
+    padding: 16,
+    backgroundColor: '#311b6b',
+  },
+  modalTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#e4d0ff',
+    marginBottom: 20,
   },
   textInput: {
-    flex: 1,
+    width: '100%',
     borderWidth: 1,
-    borderColor: '#d0e8d8',
+    borderColor: '#e4d0ff',
     borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    marginRight: 10,
-    fontSize: 15,
-    color: '#333',
-    backgroundColor: '#f9fbfa',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    fontSize: 16,
+    color: '#fff',
+    backgroundColor: '#200364',
   },
-  buttonWrapper: {
+  buttonContainer: {
+    flexDirection: 'row',
+    marginTop: 16,
+  },
+  button: {
+    width: '40%',
+    marginHorizontal: 8,
     borderRadius: 8,
     overflow: 'hidden',
   },
